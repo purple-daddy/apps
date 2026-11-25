@@ -1,4 +1,7 @@
 # App pages — log (newest at the top)
+## 2026-11-24 23:25 — Jay to-do sweep taking over uncommitted to-do edits on EVERYTHING-JAY-NEEDS-TO-DO.md and LOG.md (untouched since 11-11)
+## 2026-11-11 12:35 — Audit helper (read-only audit)
+- Wrote AUDIT-2026-11-11.md and updated EVERYTHING-JAY-NEEDS-TO-DO.md. 32 URLs 200, live matches repo; main finding: pages last verified 10-23/10-29, apps changed a lot since.
 ## 2026-10-29 21:27 — Standby 28 (App Store listings; Coordinator said fix and push)
 - Updated six pages to the current builds, each re-read against the app's code by a subagent: mac-battery (now "PowerHouse – Battery & Notch"; Storage, Dictation, Convert, Lanes only in the direct-download Mac build), better-amazon ("Better Bezos"; logs stay on device without a tracker), shoppos ("Green Phoenix-ShopPOS"; amounts in optional admin push alerts go through Apple), shotlist (link fetch removed; coordinates go to Apple for the current city), precinct-2008 (build 5: Notable people, Notes, checkboxes), and new car-mode. Status stays "TestFlight beta" everywhere.
 - Unverified (left as written): Erase All Data vs Files backup copies (Shotlist), Clementine converter network use (PowerHouse), tracker/ntfy server side (Better Bezos), live sale-alert server code (ShopPOS).
