@@ -1,4 +1,6 @@
 # App pages — log (newest at the top)
+## 2026-12-06 03:22 — P06 merge sweep (audit fix plan)
+- Merged `claude/pages-pointer-mbo` (privacy + support pages for iPhone Pointer and Mac Battery Open) into main, merge 04db3be. No conflicts. Static pages, nothing to compile.
 ## 2026-11-24 23:25 — Jay to-do sweep taking over uncommitted to-do edits on EVERYTHING-JAY-NEEDS-TO-DO.md and LOG.md (untouched since 11-11)
 ## 2026-11-11 12:35 — Audit helper (read-only audit)
 - Wrote AUDIT-2026-11-11.md and updated EVERYTHING-JAY-NEEDS-TO-DO.md. 32 URLs 200, live matches repo; main finding: pages last verified 10-23/10-29, apps changed a lot since.
