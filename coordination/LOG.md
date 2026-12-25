@@ -1,4 +1,8 @@
 # App pages — log (newest at the top)
+## 2026-12-24 18:24 — Accuracy pass on branch claude/trim-1224 (for the Coordinator's review, not live)
+- Ten pages brought up to date with the released versions, each statement checked in that app's code: Better Bezos, Evergreen, Good Files, Lanes, Mailroom, Matterleast, Pointer, PowerHouse, ShopPOS, Shotlist. Built locally.
+## 2026-12-24 18:18 — Wording pass on branch claude/trim-1224 (for the Coordinator's review, not live)
+- Shorter, plainer privacy and support text for 9 apps; what is collected, why, who receives it, how long and how to ask are unchanged. The other 9 read and left as they are. Built locally.
 ## 2026-12-06 03:22 — P06 merge sweep (audit fix plan)
 - Merged `claude/pages-pointer-mbo` (privacy + support pages for iPhone Pointer and Mac Battery Open) into main, merge 04db3be. No conflicts. Static pages, nothing to compile.
 ## 2026-11-24 23:25 — Jay to-do sweep taking over uncommitted to-do edits on EVERYTHING-JAY-NEEDS-TO-DO.md and LOG.md (untouched since 11-11)

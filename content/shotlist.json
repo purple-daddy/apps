@@ -4,19 +4,19 @@
  "tagline": "Turn your screenshots into sorted ideas, places, recipes and reminders.",
  "platforms": "iPhone",
  "status": "TestFlight beta (not on the public App Store yet)",
- "updated": "2026-10-29",
- "about": "Shotlist reads the screenshots in your Screenshots album and sorts each one into a category such as ideas, recipes or places. It writes a short summary and action steps, puts places on a map, and reminds you about things you saved. Your screenshots are analyzed on your phone.\n\nThere is no account and no developer server for your content.",
+ "updated": "2026-12-24",
+ "about": "Shotlist reads the screenshots in your Screenshots album and sorts each one into a category such as ideas, recipes or places. It writes a short summary and action steps, puts places on a map, and reminds you about things you saved. Unless you turn on one of the optional Claude features below, your screenshots are analyzed on your phone and are not sent anywhere, apart from tester feedback you choose to send.\n\nThere is no account. The optional features are off by default and offered in beta builds. They send content to your own server or directly to Anthropic, under your own account.",
  "collects": [
   {
    "what": "Screenshots from your Photos \"Screenshots\" album (read only)",
    "where": "They stay in Photos. The app stores only a reference to each one.",
-   "shared": "Nobody. The one exception is optional tester feedback in beta builds (see below).",
+   "shared": "Nobody, unless you turn on Connect to Claude or add your own Anthropic key, or send tester feedback with the screenshot (all described below).",
    "why": "To scan and sort them."
   },
   {
    "what": "Text read from each screenshot on your phone, plus the title, summary, steps, tags, category, place name, city and map position, and the source app, handle or link visible in it",
    "where": "On your phone",
-   "shared": "Nobody",
+   "shared": "Nobody, unless you turn on one of the optional features below or send tester feedback",
    "why": "Sorting, search and reminders."
   },
   {
@@ -62,6 +62,30 @@
    "why": "To improve the sorter. This is planned to be turned off before a public release."
   },
   {
+   "what": "Connect to Claude (optional, off by default): each new screenshot that the phone has not set aside as a receipt, work app or system screen, made smaller and without its date and location details, plus the text read from it",
+   "where": "Used to sort that screenshot. Your phone keeps the result; the server's log keeps sizes and timings only.",
+   "shared": "Your own server, which passes it to your own Claude account (Anthropic)",
+   "why": "So Claude can do the sorting instead of the phone."
+  },
+  {
+   "what": "Your own Anthropic key (optional, off by default): the same smaller screenshot and its text, and the key you enter",
+   "where": "The key is kept on your phone",
+   "shared": "Anthropic, directly from your phone, under your own Anthropic account and its terms",
+   "why": "To use Claude without a server of your own."
+  },
+  {
+   "what": "Sync my list (optional, a separate switch, off by default): your saved items as plain text, with no pictures and no map positions",
+   "where": "A copy on your own server",
+   "shared": "Your own server, where an AI assistant you connect can read and search the list and save new items to it",
+   "why": "So your assistant can use your saved items."
+  },
+  {
+   "what": "A \"Can't reach the server\" report (only if you connected your own server): the last connection error, phone model, app version and network type",
+   "where": "On your phone until it is sent",
+   "shared": "Only when you tap it. It is encrypted and sent through the free public relay (ntfy.sh) to the developer.",
+   "why": "To find out why the server cannot be reached."
+  },
+  {
    "what": "\"Flag this\" report (developer's own test devices only): a note, an outlined spot, a screenshot of the app screen and the last 30 seconds of masked log",
    "where": "Built into TestFlight and debug builds only; it is off unless the developer switches it on",
    "shared": "Sent to the developer through the same encrypted relay, only when sent",
@@ -79,7 +103,7 @@
   "No advertising",
   "No analytics or crash-reporting tools",
   "No accounts or sign-in",
-  "No developer server for your screenshots or content",
+  "No developer server that collects users' screenshots or content",
   "No upload of the activity log",
   "No iCloud sync, contacts, camera, microphone or health data"
  ],
@@ -90,7 +114,15 @@
   },
   {
    "who": "ntfy.sh (free public relay)",
-   "what": "An encrypted support report or tester feedback, only when you send it. The developer holds the key to read it."
+   "what": "An encrypted support report, \"Can't reach the server\" report or tester feedback, only when you send it. The developer holds the key to read it."
+  },
+  {
+   "who": "Anthropic (optional)",
+   "what": "Smaller copies of new screenshots and the text in them, only if you turn on Connect to Claude or add your own key. Anthropic handles them under the terms of your own account."
+  },
+  {
+   "who": "Your own server (optional)",
+   "what": "The same content, and your list as text if you turn on Sync my list. Your network provider carries the connection."
   }
  ],
  "permissions": [
@@ -119,9 +151,9 @@
    "why": "So you can ask for suggestions by voice, such as \"I'm bored\", and so Siri and Spotlight can find and tell you about items you saved. This uses on-phone indexing."
   }
  ],
- "retention": "Logs are kept 30 days. The last 14 backups are kept. If you pick a folder in Files for backup copies, those copies stay there until you delete them.\n\nTo clear the app, open Settings and choose Erase All Data. It deletes your items, scan runs and categories, then clears settings, logs, on-phone backups, tester feedback and waiting queues. It shows an error if anything could not be erased. It does not touch your Photos, other devices, or backup copies you put in a folder you chose. \"Forget\" removes a single item. Pausing stops the app from reading new screenshots. Deleting the app removes its data from your phone.\n\nA support report or tester feedback you already sent cannot be taken back.",
+ "retention": "Logs are kept 30 days. The last 14 backups are kept. If you pick a folder in Files for backup copies, those copies stay there until you delete them.\n\nTo clear the app, open Settings and choose Erase All Data. It deletes your items, scan runs and categories, then clears settings, logs, on-phone backups, tester feedback and waiting queues. It shows an error if anything could not be erased. It does not touch your Photos, other devices, or backup copies you put in a folder you chose. \"Forget\" removes a single item. Pausing stops the app from reading new screenshots. Deleting the app removes its data from your phone.\n\nTurning off Sync my list, or disconnecting your phone from your server, asks the server to delete its copy of your list; the phone has to reach the server for that. Erase All Data removes the pairing and any key from the phone but does not contact the server, so turn off Sync my list first. What was already sent to Anthropic is kept or deleted under your own Anthropic account's terms.\n\nA support report or tester feedback you already sent cannot be taken back.",
  "children": "Shotlist is not directed at children. It has no accounts, and the developer does not knowingly collect data from children.",
- "support_what": "Shotlist helps you do something with the screenshots you take. It sorts them, summarizes them, finds places on a map and reminds you. It works on your phone, with no account.",
+ "support_what": "Shotlist helps you do something with the screenshots you take. It sorts them, summarizes them, finds places on a map and reminds you. It works on your phone, with no account. Beta builds can optionally use your own Claude account to do the sorting.",
  "support_steps": [
   "Open Shotlist and allow access to your Screenshots album when asked.",
   "Wait for the first scan to finish. A Live Activity shows its progress.",
@@ -132,7 +164,7 @@
  "support_faq": [
   {
    "q": "Does Shotlist upload my screenshots?",
-   "a": "No. Screenshots are analyzed on your phone. The exception is beta builds from TestFlight: if you give thumbs-up or thumbs-down feedback, the app can send the sorter's result and, by default, the screenshot to the developer. You can switch this off in Settings, and the developer plans to remove it before a public release."
+   "a": "Not unless you choose to. Screenshots are analyzed on your phone. If you turn on Connect to Claude or add your own Anthropic key, new screenshots (except ones set aside as receipts, work apps or system screens) are made smaller and sent to be sorted by your own Claude account. Both are off by default. Also, in beta builds from TestFlight, if you give thumbs-up or thumbs-down feedback, the app can send the sorter's result and, by default, the screenshot to the developer. You can switch this off in Settings, and the developer plans to remove it before a public release."
   },
   {
    "q": "Why does it ask for Always location?",

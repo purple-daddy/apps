@@ -4,8 +4,8 @@
  "tagline": "Track the prices of Amazon items you choose and get a notification when one gets cheaper.",
  "platforms": "iPhone, iPad, Mac (Android beta by direct download)",
  "status": "TestFlight beta (not on the public App Store)",
- "updated": "2026-10-29",
- "about": "Better Bezos (the project is called Better Amazon) watches the price of Amazon items you choose and sends a notification when one gets cheaper. It also gives you a cleaner way to search, view orders and browse Amazon, and it works with Siri and Spotlight. A browser add-on (userscript) can add a Track price button to Amazon product pages. It is independent and not affiliated with Amazon.\n\nPrice tracking depends on a small tracker server that its owner runs on their own computer. The apps connect to that server with a key. In this beta, the server is the developer's own. You can also use the app without a tracker; then nothing is sent to one.",
+ "updated": "2026-12-24",
+ "about": "Better Bezos (the project is called Better Amazon) watches the price of Amazon items you choose and sends a notification when one gets cheaper. It also gives you a cleaner way to search, view orders and browse Amazon, and it works with Siri and Spotlight. A browser add-on (userscript) can add a Track price button to Amazon product pages. It is independent and not affiliated with Amazon.\n\nPrice tracking depends on a small tracker server that its owner runs on their own computer. In this beta, the server is the developer's own. You can also use the app without a tracker; then nothing is sent to one.",
  "collects": [
   {
    "what": "Items you track: Amazon product ID, store site, title, link, picture link, your target price and the prices seen",
@@ -20,9 +20,9 @@
    "why": "Charts and alerts."
   },
   {
-   "what": "Your device's push token",
+   "what": "Your device's push identifier",
    "where": "On the tracker server",
-   "shared": "Apple's push service, which delivers the alerts. The tracker owner holds the token.",
+   "shared": "Apple's push service, which delivers the alerts. The tracker owner holds the identifier.",
    "why": "To deliver price-drop notifications."
   },
   {
@@ -32,9 +32,9 @@
    "why": "To send alerts."
   },
   {
-   "what": "The tracker's address and key",
-   "where": "On your device; the key is in the Keychain",
-   "shared": "The key is sent to the tracker to prove it is you.",
+   "what": "The tracker's address and your sign-in details for it",
+   "where": "On your device",
+   "shared": "The tracker only",
    "why": "To connect to the tracker."
   },
   {
@@ -47,7 +47,7 @@
    "what": "Prices your phone reads from tracked Amazon pages",
    "where": "Reported to the tracker (the price only)",
    "shared": "Amazon (the page request) and the tracker",
-   "why": "Amazon often blocks the server, so the phone helps check prices."
+   "why": "So prices can be checked more reliably."
   },
   {
    "what": "Activity log (see the diagnostic section below). This is uploaded only while a tracker is set up.",
@@ -68,7 +68,7 @@
    "why": "Support."
   },
   {
-   "what": "Browser add-on settings (tracker address and key) and the title, price and ID of the product page you track",
+   "what": "Browser add-on settings and the title, price and ID of the product page you track",
    "where": "In your add-on manager, and on the tracker",
    "shared": "The tracker",
    "why": "The Track price button."
@@ -82,11 +82,11 @@
   {
    "what": "A short list of your tracked items (title, price, target price, last checked)",
    "where": "On your device, for Siri and Spotlight",
-   "shared": "Apple's on-device Siri and Spotlight. The list contains no key and no orders.",
+   "shared": "Apple's on-device Siri and Spotlight. The list contains no orders.",
    "why": "So Siri can answer \"what's the price of...\" even offline, and your items appear in Spotlight."
   }
  ],
- "usage_data": "This is Usage Data, and it is uploaded. The app keeps an activity log. It writes a line every 10 seconds, even when idle: app state, current screen, CPU, memory, free disk space, battery and network type. It also records taps and drags (finger paths sampled about four times a second), text-field focus, screen changes, app start and background changes, crash markers and how long requests take. The log also records the address (without anything after a question mark) of each Amazon page you open in the app, and the picture links of the items you track. Each phone is identified by its model plus a random code made at install, not by your name, and the uploaded log is tied to that device code.\n\nThe log is saved on your device for 30 days, capped at about 1 GB. If a tracker is set up, it is also uploaded about once a minute to the tracker server, where it is kept 30 days, capped at about 1 GB. The tracker owner, the developer, can read it. If you use the app without a tracker, the log stays on your device and is not uploaded.\n\nThe log can be viewed on the device in a hidden, passcode-protected developer screen. It is for the developer and unlocks no extra features; it no longer shows or copies the tracker key.\n\nThe log leaves out the key, cookies, the contents of web pages, what you type, search words, and order and return contents. Photo file names from orders and lists are not logged. Button labels are recorded only on screens that show none of your own data. This is by design, but every log line has not been separately audited.",
+ "usage_data": "This is Usage Data, and it is uploaded. The app keeps an activity log. It writes a line every 10 seconds, even when idle: app state, current screen, CPU, memory, free disk space, battery and network type. It also records taps and drags (finger paths sampled about four times a second), text-field focus, screen changes, app start and background changes, crash markers and how long requests take. The log also records the address (without anything after a question mark) of each Amazon page you open in the app, and the picture links of the items you track. Each phone is identified by its model plus a random code made at install, not by your name, and the uploaded log is tied to that device code.\n\nThe log is saved on your device for 30 days, capped at about 1 GB. If a tracker is set up, it is also uploaded about once a minute to the tracker server, where it is kept 30 days, capped at about 1 GB. The tracker owner, the developer, can read it. If you use the app without a tracker, the log stays on your device and is not uploaded.\n\nThe log is designed to leave out sign-in details, the contents of web pages, what you type, search words, and order and return contents. Photo file names from orders and lists are not logged. Button labels are recorded only on screens that show none of your own data.",
  "not_collected": [
   "No advertising",
   "No tracking across other companies' apps or websites",
@@ -103,19 +103,19 @@
   },
   {
    "who": "Apple (push notifications)",
-   "what": "Your device token and the alert text, relayed by the tracker."
+   "what": "Your device's push identifier and the alert text, relayed by the tracker."
   },
   {
    "who": "ntfy.sh (free public relay)",
-   "what": "Encrypted support and \"can't reach\" reports, only when you send them. The developer holds the key to read them."
+   "what": "Encrypted support and \"can't reach\" reports, only when you send them. The developer holds the key to read them. If the tracker's owner turns on extra price alerts (off by default), the relay also carries the alert's title, message and item link, which are not encrypted beyond the normal secure connection."
   },
   {
    "who": "Cloudflare (browser add-on only)",
    "what": "The add-on asks Cloudflare's public DNS service for the tracker's host name to check if it is reachable. It sends the host name, nothing about you."
   },
   {
-   "who": "Tailscale",
-   "what": "Carries the connection to the developer's tracker server. Their own terms apply."
+   "who": "Network service provider",
+   "what": "Carries the connection to the developer's tracker server. It is a connection service, not a place where data is kept."
   }
  ],
  "permissions": [
@@ -144,7 +144,7 @@
    "why": "To reach the tracker and Amazon, and to post notifications."
   }
  ],
- "retention": "Tracked items stay on the tracker until the owner removes them. Removing an item in the app only marks it as inactive. Price history is kept and is not automatically cleared. Server logs are kept 30 days. Photos from orders, Buy Again and lists are kept in memory only and never saved on the phone. Daily database backups are kept 30 days on the tracker owner's computer and copied to another backup of the developer's.\n\nOn your device, open Settings and choose \"Erase All Data on This Device\". It removes your settings, your backup copies and Siri and Spotlight's list, the tracker address and key, your Amazon sign-in and cookies, push registration, saved shares, caches and local logs, and starts a new log identity. It does NOT delete anything on the tracker, in shared iCloud data (including any backup folder you chose), on your other devices, or your Amazon account. Data on the tracker, including items, price history, your device token and uploaded logs, can only be deleted by the tracker owner, and there is no self-service delete for it yet.\n\nIf you use the app without a tracker, none of this server data exists.",
+ "retention": "Tracked items stay on the tracker until the owner removes them. Removing an item in the app only marks it as inactive. Price history is kept and is not automatically cleared. Server logs are kept 30 days. Photos from orders, Buy Again and lists are kept in memory only and never saved on the phone. Backup copies of the tracker's data are kept so it can be restored.\n\nOn your device, open Settings and choose \"Erase All Data on This Device\". It removes your settings, your backup copies and Siri and Spotlight's list, the tracker address and sign-in, your Amazon sign-in and cookies, push registration, saved shares, caches and local logs, and starts a new log identity. It does NOT delete anything on the tracker, in shared iCloud data (including any backup folder you chose), on your other devices, or your Amazon account. Data on the tracker, including items, price history, your device's push identifier and uploaded logs, can only be deleted by the tracker owner, and there is no self-service delete for it yet.\n\nIf you use the app without a tracker, none of this server data exists.",
  "children": "Better Bezos is a shopping tool for adults, since Amazon accounts require adults. It has no accounts of its own, and the developer does not knowingly collect data from children.",
  "support_what": "Better Bezos tracks prices of Amazon items you choose and tells you when they drop. It also has Shop, Orders, Browse and Account screens that show Amazon in a cleaner way, a Your data screen for exports and backups, and Siri and Spotlight support. A browser add-on can add a Track price button.",
  "support_steps": [

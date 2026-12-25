@@ -4,7 +4,7 @@
  "tagline": "Aim your iPhone at your Mac and the cursor follows.",
  "platforms": "iPhone (works with a free Mac app)",
  "status": "TestFlight beta (not on the public App Store yet)",
- "updated": "2026-11-07",
+ "updated": "2026-12-24",
  "about": "Pointer turns your iPhone into a remote pointer for your Mac. You aim the phone at the screen and the cursor goes there; tap to click, press and hold to drag, two-finger tap to right-click. It works with the Pointer Mac app, which is a separate download.\n\nThere is no account and no server. The iPhone and the Mac talk directly over Bluetooth.",
  "collects": [
   {
@@ -21,12 +21,18 @@
   },
   {
    "what": "Activity log (see below)",
-   "where": "On your iPhone",
-   "shared": "Nobody. It is not uploaded.",
+   "where": "On your iPhone, and on your Mac in your Logs folder",
+   "shared": "Nobody, unless you share it yourself. It is not uploaded.",
    "why": "Troubleshooting."
+  },
+  {
+   "what": "A report you choose to share from Help: app version, iPhone model, iOS version, and whether the phone is connected, paired and reading motion",
+   "where": "Made when you tap Share a report",
+   "shared": "Only whoever you pick in the share sheet. Nothing is sent on its own.",
+   "why": "To get help with a problem."
   }
  ],
- "usage_data": "Pointer keeps a small activity log on your iPhone for troubleshooting. It records what the app was doing and errors, and it is not uploaded anywhere by the app. There is no send-to-support feature in this version.",
+ "usage_data": "Pointer keeps an activity log on your iPhone, and the Mac app keeps one in your Mac's Logs folder, for troubleshooting. They record what the app was doing and errors, are deleted after 30 days, and are not uploaded anywhere by the app. You can share the iPhone log yourself from Settings, Logs.\n\nHelp has a Share a report button. It makes a short text with the app version, iPhone model, iOS version and connection state, and you choose who gets it.",
  "not_collected": [
   "No account or sign-up",
   "No advertising",
@@ -45,7 +51,7 @@
    "why": "To know where the phone is aimed."
   }
  ],
- "retention": "Pairings and settings stay on your iPhone until you unpair a Mac or choose Settings > Erase All Data on This iPhone, which removes them and returns the app to its welcome screen. It does not change anything on your Mac; unpair there too.",
+ "retention": "Pairings and settings stay on your iPhone until you unpair a Mac or choose Settings > Erase All Data on This iPhone, which removes them and returns the app to its welcome screen. It does not change anything on your Mac; unpair there too. On the Mac, Erase All Data removes the list of allowed iPhones, the settings and the Mac's log. Logs are deleted after 30 days on both.",
  "children": "Pointer is not made for children. It has no accounts and does not knowingly collect any data.",
  "support_what": "Pointer is a remote pointer: your iPhone controls the cursor on your Mac over Bluetooth. You need the Pointer app on your Mac (macOS 14 or later) and an iPhone with iOS 17 or later.",
  "support_steps": [
@@ -69,7 +75,7 @@
   },
   {
    "q": "How do I contact the developer?",
-   "a": "Open an issue on the developer's GitHub page for the apps (linked from the apps index), or send TestFlight feedback from the TestFlight app."
+   "a": "Open an issue on the developer's GitHub page for the apps (linked from the apps index), or send TestFlight feedback from the TestFlight app. Share a report in Help makes a short text you can include."
   }
  ]
 }

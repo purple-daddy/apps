@@ -4,8 +4,8 @@
  "tagline": "See your MacBook's battery on your iPhone, iPad, widgets and Apple Watch, plus a handy notch panel on your Mac.",
  "platforms": "Mac, iPhone, iPad, Apple Watch",
  "status": "TestFlight beta (not on the public App Store yet)",
- "updated": "2026-10-29",
- "about": "PowerHouse shows your MacBook's battery level live on your iPhone, including the Dynamic Island and Lock Screen, and on your iPad, widgets and Apple Watch. It sends you alerts for things like low battery or charging. The Mac menu-bar app also has a notch panel with CPU load, fans and temperature, free disk space, and what is playing in Music or Spotify. PowerHouse was called Mac Battery until October 2026.\n\nThe direct-download Mac version (not the TestFlight Mac version) adds more tools to the notch: a Storage tab that shows what is using disk space, file conversion, dictation, and a tab for the developer's Lanes notifications. Everything runs on your own Mac.\n\nThe app has no accounts. It uses your own iCloud to move data between your devices.",
+ "updated": "2026-12-24",
+ "about": "PowerHouse shows your MacBook's battery level live on your iPhone, including the Dynamic Island and Lock Screen, and on your iPad, widgets and Apple Watch. It sends you alerts for things like low battery or charging. The Mac menu-bar app also has a notch panel with CPU load, fans and temperature, free disk space, and what is playing in Music or Spotify. PowerHouse was called Mac Battery until October 2026.\n\nThe direct-download Mac version (not the TestFlight Mac version) adds more tools to the notch: a Storage tab that shows what is using disk space, file conversion, dictation, clipboard history, sending a file by dropping it on Messages, and a tab for the developer's Lanes notifications. Everything runs on your own Mac.\n\nThe app has no accounts. It uses your own iCloud to move data between your devices.",
  "collects": [
   {
    "what": "Your Mac's battery level, charging state, time remaining, battery health, cycle count, condition and Mac name",
@@ -21,12 +21,12 @@
   },
   {
    "what": "A random device ID",
-   "where": "In the Keychain on that device, and in your own private iCloud",
+   "where": "On that device, and in your own private iCloud",
    "shared": "Only you",
    "why": "To tell your devices apart."
   },
   {
-   "what": "Push tokens for alerts, the Live Activity and widgets",
+   "what": "Push identifiers for alerts, the Live Activity and widgets",
    "where": "In your own private iCloud",
    "shared": "Your Mac uses them to send pushes through Apple's push service.",
    "why": "To update the Live Activity and widgets and to send alerts."
@@ -34,7 +34,7 @@
   {
    "what": "Battery numbers inside push messages",
    "where": "Not stored",
-   "shared": "Apple's push service. Your Mac sends them directly, using your own push key.",
+   "shared": "Apple's push service. Your Mac sends them directly.",
    "why": "To deliver Live Activity, alert and widget updates."
   },
   {
@@ -80,9 +80,27 @@
    "why": "To convert, resize, compress or merge files."
   },
   {
-   "what": "Lanes notifications and replies (direct-download Mac version only, for people who use the developer's Lanes app on the same Mac): notification titles and text read from Lanes on this Mac, and the replies you type, plus a pairing code and PowerHouse's own pairing keys",
-   "where": "Notifications are held in memory while the app runs. The pairing keys are in this Mac's Keychain. Everything stays on this Mac's own connection to Lanes; PowerHouse does not contact the internet for this.",
-   "shared": "Nobody beyond the Lanes app on your Mac. The pairing can send messages only and cannot approve anything.",
+   "what": "Clipboard history (direct-download Mac version only, off until you turn it on): your last 50 copies, text and pictures, plus ones you pin",
+   "where": "On your Mac only, in the app's own folder",
+   "shared": "Nobody. It is never uploaded, and the log never holds what you copied.",
+   "why": "To copy something again. Copies marked private or made in common password managers are skipped. You can pause it, delete items, or erase it all."
+  },
+  {
+   "what": "Send by drop (direct-download Mac version only): when you drag a file onto Messages, a list of your recent chats. With Full Disk Access it shows each chat's last line and time; if you allow Contacts, it shows names and photos.",
+   "where": "Read when you drag a file, and held in memory only while the list is open. A coded list of people you starred or sent to lately is kept on your Mac. A copy of the file being sent is kept in your Pictures folder for about a day.",
+   "shared": "The file goes to the person you drop it on, through Apple's Messages. Nobody else.",
+   "why": "To send a file to a person in one move."
+  },
+  {
+   "what": "Claude usage and waiting chats (direct-download Mac version only, if you use Claude on this Mac): percent used, reset times and which chats are waiting for you",
+   "where": "Read from files Claude keeps on this Mac",
+   "shared": "Nobody. It does not read your Claude sign-in and sends nothing.",
+   "why": "To show it in the notch and menu."
+  },
+  {
+   "what": "Lanes notifications and replies (direct-download Mac version only, for people who use the developer's Lanes app on the same Mac): notification titles and text read from Lanes on this Mac, and the replies you type, plus the details used to pair with Lanes",
+   "where": "Notifications are held in memory while the app runs. The pairing details are kept on this Mac. Everything stays on this Mac's own connection to Lanes; PowerHouse does not contact the internet for this.",
+   "shared": "Nobody beyond the Lanes app on your Mac.",
    "why": "To show Lanes notifications in the notch and let you answer from it. You can switch it off in Settings."
   },
   {
@@ -116,13 +134,13 @@
    "why": "To tell you when an update is available."
   }
  ],
- "usage_data": "PowerHouse keeps an activity log on each device. It writes a short line every 10 seconds, even when idle. It also records taps and clicks, background jobs, network requests (the address, result and time taken) and errors. Passwords, keys and tokens are masked.\n\nThe log stays on the device in files for 30 days, then it is deleted. The folder is capped at about 1 GB. On the Mac the files are in the Logs folder (inside the app's container if the app is sandboxed). iPhone, iPad and Watch also copy their log, in batches of up to 4 MB about every 10 minutes, to your own private iCloud. Your Mac pulls those into its own log folder so you can read everything in one place. The developer's servers do not receive these logs.\n\nYou can read the log on the device in a hidden developer screen. A log reaches the developer only if you tap \"Send to support\", and then only the last few masked lines, after you have seen a preview.\n\nThe Storage, Dictation, Convert and Lanes parts of the notch write to the same log, but only counts, sizes, timings and states. The log never contains the words you dictate, the text of a Lanes message, or your file contents. Screen-capture logs record only sizes and counts.",
+ "usage_data": "PowerHouse keeps an activity log on each device. It writes a short line every 10 seconds, even when idle. It also records taps and clicks, background jobs, network requests (the address, result and time taken) and errors. It is designed not to contain passwords.\n\nThe log stays on the device in files for 30 days, then it is deleted. The folder is capped at about 1 GB. On the Mac the files are in the Logs folder (inside the app's container if the app is sandboxed). iPhone, iPad and Watch also copy their log, in batches of up to 4 MB about every 10 minutes, to your own private iCloud. Your Mac pulls those into its own log folder so you can read everything in one place. The developer's servers do not receive these logs.\n\nA log reaches the developer only if you tap \"Send to support\", and then only the last few masked lines, after you have seen a preview.\n\nThe Storage, Dictation, Convert and Lanes parts of the notch write to the same log, but only counts, sizes, timings and states. The log never contains the words you dictate, what you copy, the text of a Lanes message, or your file contents. Screen-capture logs record only sizes and counts.",
  "not_collected": [
   "No advertising",
   "No tracking across other companies' apps or websites",
   "No analytics or crash-reporting tools",
   "No accounts or sign-in",
-  "No contacts, photos, camera, health data or location",
+  "No photo library, camera, health data or location, and no contacts unless you allow them for Send by drop in the direct-download Mac version",
   "No audio recordings: the microphone is used only while you dictate, and only in the direct-download Mac version"
  ],
  "third_parties": [
@@ -173,15 +191,27 @@
    "why": "To turn your voice into text on this Mac."
   },
   {
-   "name": "Accessibility (direct-download Mac version, only for dictation)",
-   "why": "To watch the dictation key and type the text where your cursor is. Nothing is typed into password fields."
+   "name": "Accessibility (direct-download Mac version, for dictation and dropping files)",
+   "why": "To watch the dictation key and type the text where your cursor is, and to notice when you drag a file onto a folder or Messages. Nothing is typed into password fields."
+  },
+  {
+   "name": "Automation of Messages (direct-download Mac version, optional)",
+   "why": "To list your chats and send the file you dropped."
+  },
+  {
+   "name": "Contacts (direct-download Mac version, optional)",
+   "why": "To show names and photos in the Send by drop list."
+  },
+  {
+   "name": "Full Disk Access (direct-download Mac version, optional)",
+   "why": "To put your most recent chats first in the Send by drop list. Without it, the people you sent to lately come first."
   },
   {
    "name": "Launch at login (Mac)",
    "why": "So the menu-bar app is running when you start your Mac."
   }
  ],
- "retention": "Logs are kept for 30 days, then deleted.\n\nTo clear this device, open Settings and choose \"Erase All Data on This Device\" (Mac, iPhone, iPad and Watch). It clears settings, setup, waiting alerts and reports, the Live Activity, the Mac's imported push key and the local logs. On the direct-download Mac version it also clears the saved Storage check, your last 50 dictations and PowerHouse's pairing with Lanes. It does NOT touch your other devices, the data in your iCloud, backups you saved, or anything on a server. The device ID in the Keychain is kept. Converted files and anything you moved to the Trash are your own files and are not touched.\n\nDevice records in your iCloud are removed automatically after 30 days without activity. You can also remove the app's iCloud data in your device's iCloud storage settings. Backups and exports are files you control. A report you already sent cannot be taken back.",
+ "retention": "Logs are kept for 30 days, then deleted.\n\nTo clear this device, open Settings and choose \"Erase All Data on This Device\" (Mac, iPhone, iPad and Watch). It clears settings, setup, waiting alerts and reports, the Live Activity and the local logs, and on the Mac the notification setup. On the direct-download Mac version it also clears the saved Storage check, your last 50 dictations, the clipboard history and PowerHouse's pairing with Lanes. It does NOT touch your other devices, the data in your iCloud, backups you saved, or anything on a server. The random device ID is kept on the device. Converted files and anything you moved to the Trash are your own files and are not touched.\n\nDevice records in your iCloud are removed automatically after 30 days without activity. You can also remove the app's iCloud data in your device's iCloud storage settings. Backups and exports are files you control. A report you already sent cannot be taken back.",
  "children": "PowerHouse is not directed at children. It has no accounts and the developer does not collect data from anyone, including children.",
  "support_what": "PowerHouse shows how much charge your MacBook has left on your iPhone, iPad, widgets and Apple Watch, and alerts you about low battery or charging. The Mac app lives in the menu bar and also has a notch panel with system information and music controls.\n\nThe direct-download Mac version adds Storage (what is using your disk), file conversion, dictation and Lanes notifications to the notch.",
  "support_steps": [
