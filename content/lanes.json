@@ -4,7 +4,7 @@
  "tagline": "A personal dashboard for people who run several Claude Code projects on their own Mac.",
  "platforms": "iPhone, Mac, Android, web",
  "status": "Private beta (TestFlight)",
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "about": "Lanes is a personal developer dashboard. It shows how full each project's task list is, what is waiting on the owner, and a chat screen for their Claude Code chats. It works with a small server that the owner runs on their own Macs.\n\nThere are no accounts, no email and no passwords. Pair with the setup link or QR code the owner gives you. Today the only user is the developer, and the app is on a private TestFlight beta.",
  "collects": [
   {"what": "Project status read from the owner's own project notes: project names, task titles and status lines", "where": "On the owner's own Macs; the app keeps a cached copy of the last view", "shared": "The owner's own server only", "why": "Show the main dashboard"},
@@ -15,7 +15,8 @@
   {"what": "Messages you type to a chat, and photos or files you attach (photos are shrunk to about 1600 pixels)", "where": "Small files are held for a short time on the owner's Mac and then saved in the owner's own project folder. Large files also stay on the owner's own server until the owner deletes them", "shared": "Sent from phone to the owner's Mac through the encrypted relay; photos sent to a chat that Lanes started also go to Anthropic through the owner's Claude Code", "why": "Send to a Claude chat"},
   {"what": "Items shared to Lanes from other apps (photos, files, videos, links, text)", "where": "Held in the app's shared inbox on the device until sent", "shared": "The owner's own Mac only", "why": "The Share to Lanes feature"},
   {"what": "The Mac's location and Wi-Fi network details (the network name and access point), in the Mac app only, and only if you allow Location for the connection-drop log", "where": "On the owner's own server: the latest place, and the place saved with each connection drop, for 30 days", "shared": "The owner's own server only", "why": "Show where the Mac was when its internet connection dropped"},
-  {"what": "Voice replies in Drive mode, turned into text", "where": "Speech recognition runs on the device; audio is not stored", "shared": "The resulting text can be sent as a chat message to the owner's Mac", "why": "Hands-free replies"},
+  {"what": "Flag this (only on the owner's own devices): a picture of exactly what is on the screen and, with a double tap, a clip of the Lanes screen (up to 30 seconds, no sound)", "where": "Made on the device when the owner taps the button", "shared": "The owner's own server only", "why": "Report something that looks wrong in the app"},
+  {"what": "Voice replies in Drive mode and Talk in the Dots look, turned into text", "where": "Speech recognition runs on the device; audio is not stored", "shared": "The resulting text can be sent as a chat message to the owner's Mac", "why": "Hands-free replies"},
   {"what": "Server address and sign-in details (from the setup link or QR code the owner gives you)", "where": "On the device (browser storage on the web)", "shared": "Sent only to the owner's own server", "why": "Sign in; there are no accounts"},
   {"what": "Pairing details for each device", "where": "On the device; the owner's Mac keeps the list of paired devices", "shared": "The owner's own server only", "why": "Pair the phone"},
   {"what": "Push identifier, device name, which notification kinds are on, and muted chats", "where": "On the owner's own server", "shared": "Apple's push service", "why": "Send notifications"},
@@ -30,7 +31,7 @@
   "No advertising and no advertising identifier",
   "No analytics, crash-reporting or advertising software",
   "No accounts, email addresses, passwords, names or phone numbers",
-  "No camera, photo-library, contacts or Bluetooth access, and no location on iPhone, Android or the web (the Mac app asks for it only for the optional connection-drop log)",
+  "No photo-library, contacts or Bluetooth access, and no location on iPhone, Android or the web (the Mac app asks for it only for the optional connection-drop log)",
   "No payments or purchases",
   "No claude.ai login inside Lanes; Lanes never sees your claude.ai sign-in",
   "The text you type is designed not to be recorded in the usage logs"
@@ -47,7 +48,8 @@
  "permissions": [
   {"name": "Notifications", "why": "To alert you when a chat or project needs you, with Reply and Mute buttons."},
   {"name": "Face ID or Touch ID", "why": "To confirm it is you for some actions."},
-  {"name": "Microphone and Speech Recognition", "why": "Only if you turn on voice answers in Drive mode. Recognition must run on the device."},
+  {"name": "Microphone and Speech Recognition", "why": "Only when you use Talk in the Dots look or voice answers in Drive mode. Your words are turned into text on the device, and the sound is not sent anywhere."},
+  {"name": "Camera", "why": "Only to scan the pairing code shown on your other iPhone when you add a device."},
   {"name": "Local network", "why": "To connect to your Mac and see where your projects stand."},
   {"name": "Live Activities", "why": "To show status on the Lock Screen and Dynamic Island."},
   {"name": "Files app access", "why": "The logs folder is visible in the Files app so you can read it."},
